@@ -15,7 +15,7 @@ if (-not (Test-Path $keyFile) -or (Get-Content -Raw $keyFile).Trim() -eq '') {
 }
 
 function Get-ScriptToken {
-    $src = Get-Content -Raw -Path $scriptPath
+    $src = [IO.File]::ReadAllText($scriptPath, [Text.Encoding]::UTF8)
     if ($src -match "const LOCAL_TOKEN = '([a-f0-9]{48})'") { return $Matches[1] }
     return ''
 }
@@ -70,7 +70,7 @@ if (Test-ServiceAlive $token) {
     }
 }
 
-Set-Clipboard -Value (Get-Content -Raw -Path $scriptPath)
+Set-Clipboard -Value ([IO.File]::ReadAllText($scriptPath, [Text.Encoding]::UTF8))
 Write-Host ''
 if ($reused) {
     Write-Host '最新脚本已复制到剪贴板。' -ForegroundColor Green
