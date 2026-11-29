@@ -1,0 +1,10 @@
+# 你的 key，别提交
+api-key.txt
+
+# node 依赖（如果有人给本地服务加依赖）
+node_modules/
+
+# 日志和临时文件
+*.log
+.DS_Store
+Thumbs.db

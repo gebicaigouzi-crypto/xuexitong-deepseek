@@ -1,0 +1,3 @@
+# 你的 DeepSeek API Key 放这儿，然后把文件名改成 api-key.txt
+# 只放 key 本身，一行，sk- 开头，不要引号、空格、换行
+sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
