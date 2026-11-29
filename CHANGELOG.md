@@ -17,6 +17,8 @@
 - `start-and-copy.ps1` + `一键刷课.cmd`
   - 一次做完：找 node → 检查 `api-key.txt` → 起服务 → 轮询脚本里的 token 并用 `/health` 校验 → 把最新脚本复制到剪贴板。
   - 解决「服务每次重启都换 token，必须重新复制脚本」的坑。
+  - 服务已经在跑就直接复用，不再开第二个窗口（不会端口冲突）。
+  - 脚本存成 UTF-8 带 BOM，PowerShell 5.1 读中文不会乱码。
 
 ## 浏览器脚本 `xuexitong-console.js`
 
